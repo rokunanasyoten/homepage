@@ -1,0 +1,136 @@
+<section id="works" class="section alt">
+  <div class="container">
+    <h2 class="section-title">実績</h2>
+
+    <!-- 大カテゴリフィルター -->
+    <div class="filters" role="tablist" aria-label="カテゴリ">
+      <button class="filter is-active" data-cat="all" role="tab" aria-selected="true">すべて</button>
+      <button class="filter" data-cat="dtp" role="tab">DTP</button>
+      <button class="filter" data-cat="movie" role="tab">Movie</button>
+      <button class="filter" data-cat="other" role="tab">Other</button>
+    </div>
+
+    <!-- DTPのサブカテゴリ（DTP選択時だけ表示） -->
+    <div class="subfilters hidden" role="tablist" aria-label="DTP内サブカテゴリ">
+      <button class="subfilter is-active" data-sub="all" role="tab" aria-selected="true">すべて</button>
+      <button class="subfilter" data-sub="flyer" role="tab">チラシ</button>
+      <button class="subfilter" data-sub="businesscard" role="tab">名刺</button>
+      <button class="subfilter" data-sub="sns" role="tab">SNS画像</button>
+      <button class="subfilter" data-sub="pamphlet" role="tab">パンフレット</button>
+    </div>
+
+    <!-- 実績グリッド：data-category と data-sub で分類 -->
+    <div class="grid works-grid" id="worksGrid">
+      <!-- 例：DTP / チラシ -->
+      <a class="work" href="#case-nutts"
+         data-category="dtp" data-sub="flyer" aria-label="足裏セミナー告知チラシの詳細へ">
+        <img src="img/work-nutts-thumb.jpg" alt="足裏セミナー告知チラシ サムネイル">
+        <span class="work-caption">足裏セミナー告知チラシ（DTP/チラシ）</span>
+      </a>
+
+      <!-- 例：DTP / 名刺 -->
+      <div class="work"
+           data-category="dtp" data-sub="businesscard">
+        <img src="img/work-bc-thumb.jpg" alt="名刺デザイン サムネイル">
+        <span class="work-caption">名刺デザイン（DTP/名刺）</span>
+      </div>
+
+      <!-- 例：DTP / SNS画像 -->
+      <div class="work"
+           data-category="dtp" data-sub="sns">
+        <img src="img/work-sns-thumb.jpg" alt="SNS画像 サムネイル">
+        <span class="work-caption">SNS画像（DTP/SNS）</span>
+      </div>
+
+      <!-- 例：DTP / パンフレット -->
+      <div class="work"
+           data-category="dtp" data-sub="pamphlet">
+        <img src="img/work-pamphlet-thumb.jpg" alt="パンフレット サムネイル">
+        <span class="work-caption">二つ折りパンフ（DTP/パンフレット）</span>
+      </div>
+
+      <!-- 例：Movie -->
+      <div class="work"
+           data-category="movie" data-sub="">
+        <img src="img/work-movie-thumb.jpg" alt="動画 サムネイル">
+        <span class="work-caption">カルーセル動画（Movie）</span>
+      </div>
+
+      <!-- 例：Other -->
+      <div class="work"
+           data-category="other" data-sub="">
+        <img src="img/work-other-thumb.jpg" alt="その他制作物 サムネイル">
+        <span class="work-caption">AR名刺（Other）</span>
+      </div>
+    </div>
+
+    <!-- 任意：個別ケース（例：足裏セミナー） -->
+    <article id="case-nutts" class="case">
+      <div class="case-media">
+        <img src="img/work-nutts-a4.jpg" alt="足裏セミナー告知チラシ A4片面デザイン">
+      </div>
+      <div class="case-body">
+        <h3>足裏セミナー告知チラシ（A4片面）</h3>
+        <ul class="meta">
+          <li><strong>制作期間：</strong>3日</li>
+          <li><strong>制作費用：</strong>35,000円（デザインのみ）</li>
+          <li><strong>成果：</strong>問い合わせ<strong>10件以上</strong>、<strong>リピーター増加</strong></li>
+        </ul>
+        <p>導線設計・信頼感・専門性の可視化で申込を後押し。</p>
+        <a class="btn btn-outline" href="#contact">このテイストで相談する</a>
+      </div>
+    </article>
+  </div>
+
+  <!-- フィルターJS（下の<script>はページ末尾でもOK） -->
+  <script>
+    (function(){
+      const catBtns = document.querySelectorAll('.filter');
+      const subWrap = document.querySelector('.subfilters');
+      const subBtns = document.querySelectorAll('.subfilter');
+      const cards = document.querySelectorAll('#worksGrid .work');
+
+      let currentCat = 'all';
+      let currentSub = 'all';
+
+      function applyFilter() {
+        cards.forEach(el => {
+          const cat = el.getAttribute('data-category') || '';
+          const sub = el.getAttribute('data-sub') || '';
+
+          const catMatch = (currentCat === 'all') || (cat === currentCat);
+          const subMatch = (currentCat !== 'dtp') || (currentSub === 'all') || (sub === currentSub);
+
+          el.style.display = (catMatch && subMatch) ? '' : 'none';
+        });
+        // DTPの時だけサブフィルター表示
+        subWrap.classList.toggle('hidden', currentCat !== 'dtp');
+      }
+
+      catBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          catBtns.forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          currentCat = btn.dataset.cat;
+          // カテゴリ切替時、サブはリセット
+          currentSub = 'all';
+          subBtns.forEach(s => s.classList.remove('is-active'));
+          subBtns[0].classList.add('is-active');
+          applyFilter();
+        });
+      });
+
+      subBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (currentCat !== 'dtp') return;
+          subBtns.forEach(s => s.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          currentSub = btn.dataset.sub;
+          applyFilter();
+        });
+      });
+
+      applyFilter();
+    })();
+  </script>
+</section>
